@@ -3,17 +3,19 @@ import sys
 import time
 import requests
 
+BASE_API = "http://" + "127.0.0.1" + ":" + "8000"
+
 def ensure_api_running():
     for _ in range(15):
         try:
-            if requests.get("http://127.0.0", timeout=1).status_code == 200:
+            if requests.get(BASE_API + "/", timeout=1).status_code == 200:
                 return
         except Exception:
             pass
         time.sleep(1)
 
 try:
-    requests.get("http://127.0.0", timeout=1)
+    requests.get(BASE_API + "/", timeout=1)
 except Exception:
     subprocess.Popen([sys.executable, "-m", "uvicorn", "api:app", "--host", "127.0.0.1", "--port", "8000"])
     ensure_api_running()
@@ -53,7 +55,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 df = pd.read_csv("bearing_processed_data.csv")
-API_URL = "http://127.0.0"
+API_URL = BASE_API + "/predict"
 
 st.markdown("""
 <div class="header-box">
